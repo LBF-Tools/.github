@@ -40,11 +40,12 @@ jobs:
       - name: Tests
         working-directory: tool
         run: cargo test --workspace
+      - name: Install cargo-deny
+        uses: taiki-e/install-action@v2
+        with: { tool: cargo-deny }
       - name: Licenses and advisories
-        uses: EmbarkStudios/cargo-deny-action@v2
-        with:
-          manifest-path: tool/Cargo.toml
-          command: check licenses advisories bans
+        working-directory: tool
+        run: cargo deny check licenses advisories bans
 
   build:
     needs: check
