@@ -1,0 +1,85 @@
+# Reusable release workflow: tag vX.Y.Z → signed (when configured) portable zips + SHA256SUMS
+# on a GitHub Release, then (optionally) a winget manifest PR.
+# Caller example:
+#   on: { push: { tags: ["v*"] } }
+#   jobs:
+#     release:
+#       uses: LBF-Tools/.github/.github/workflows/rust-tool-release.yml@v1
+#       secrets: inherit
+name: rust-tool-release
+
+on:
+  workflow_call:
+    inputs:
+      sdk-ref:
+        type: string
+        default: main
+    secrets:
+      WINGET_TOKEN:
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        target: [x86_64-pc-windows-msvc, aarch64-pc-windows-msvc]
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: tool }
+      - uses: actions/checkout@v4
+        with: { repository: LBF-Tools/lbf-sdk, ref: "${{ inputs.sdk-ref }}", path: lbf-sdk }
+      - working-directory: tool
+        run: rustup toolchain install && rustup target add ${{ matrix.target }}
+      - name: Package
+        working-directory: tool
+        shell: pwsh
+        run: ./scripts/dist.ps1 -Target ${{ matrix.target }} -Version "${{ github.ref_name }}".TrimStart('v') -Out ../dist
+      # Code signing (SignPath Foundation) goes here once the organisation is approved:
+      # - uses: signpath/github-action-submit-signing-request@v1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-${{ matrix.target }}
+          path: dist/*.zip
+
+  publish:
+    needs: build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: dist, merge-multiple: true }
+      - name: Checksums
+        shell: pwsh
+        run: |
+          Get-ChildItem dist/*.zip | ForEach-Object { "{0} *{1}" -f (Get-FileHash $_ -Algorithm SHA256).Hash.ToLower(), $_.Name } | Set-Content dist/SHA256SUMS -Encoding ascii
+      - name: GitHub Release
+        env: { GH_TOKEN: "${{ github.token }}" }
+        shell: pwsh
+        run: |
+          $pre = if ("${{ github.ref_name }}" -match '-') { '--prerelease' } else { '' }
+          gh release create "${{ github.ref_name }}" dist/* --title "${{ github.ref_name }}" --generate-notes $pre
+
+  winget:
+    needs: publish
+    runs-on: windows-latest
+    if: ${{ !contains(github.ref_name, '-') }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read winget id
+        id: meta
+        shell: pwsh
+        run: |
+          $m = Get-Content lbf-tool.json | ConvertFrom-Json
+          "id=$($m.wingetId)" >> $env:GITHUB_OUTPUT
+      - name: Submit manifest
+        if: ${{ env.WINGET_TOKEN != '' }}
+        env: { WINGET_TOKEN: "${{ secrets.WINGET_TOKEN }}" }
+        uses: vedantmgoyal9/winget-releaser@main
+        with:
+          identifier: ${{ steps.meta.outputs.id }}
+          installers-regex: '\.zip$'
+          token: ${{ secrets.WINGET_TOKEN }}

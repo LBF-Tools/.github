@@ -1,0 +1,90 @@
+# Reusable CI for LBF tool repositories.
+# Caller example (in a tool repo):
+#   jobs:
+#     ci:
+#       uses: LBF-Tools/.github/.github/workflows/rust-tool-ci.yml@v1
+name: rust-tool-ci
+
+on:
+  workflow_call:
+    inputs:
+      sdk-ref:
+        description: lbf-sdk ref checked out next to the tool (needed until lbf-sdk is on crates.io)
+        type: string
+        default: main
+      bench:
+        description: Run the performance-budget check
+        type: boolean
+        default: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  check:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: tool }
+      - uses: actions/checkout@v4
+        with: { repository: LBF-Tools/lbf-sdk, ref: "${{ inputs.sdk-ref }}", path: lbf-sdk }
+      - name: Install toolchain from rust-toolchain.toml
+        working-directory: tool
+        run: rustup toolchain install
+      - name: Format
+        working-directory: tool
+        run: cargo fmt --all -- --check
+      - name: Clippy
+        working-directory: tool
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Tests
+        working-directory: tool
+        run: cargo test --workspace
+      - name: Licenses and advisories
+        uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          manifest-path: tool/Cargo.toml
+          command: check licenses advisories bans
+
+  build:
+    needs: check
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        target: [x86_64-pc-windows-msvc, aarch64-pc-windows-msvc]
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: tool }
+      - uses: actions/checkout@v4
+        with: { repository: LBF-Tools/lbf-sdk, ref: "${{ inputs.sdk-ref }}", path: lbf-sdk }
+      - name: Install toolchain
+        working-directory: tool
+        run: rustup toolchain install && rustup target add ${{ matrix.target }}
+      - name: Package (portable zip)
+        working-directory: tool
+        shell: pwsh
+        run: ./scripts/dist.ps1 -Target ${{ matrix.target }} -Out ../dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-${{ matrix.target }}
+          path: dist/*.zip
+
+  bench:
+    needs: build
+    if: inputs.bench
+    runs-on: windows-latest
+    # Hosted runners are noisy; timing gates use a generous tolerance. Memory and size are stable.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: tool }
+      - uses: actions/checkout@v4
+        with: { repository: LBF-Tools/lbf-sdk, ref: "${{ inputs.sdk-ref }}", path: lbf-sdk }
+      - uses: actions/download-artifact@v4
+        with: { name: dist-x86_64-pc-windows-msvc, path: dist }
+      - name: Budget check
+        shell: pwsh
+        run: |
+          Expand-Archive dist/*.zip -DestinationPath app
+          $exe = (Get-ChildItem app -Recurse -Filter *.exe | Select-Object -First 1).FullName
+          cargo run --release --manifest-path lbf-sdk/Cargo.toml -p lbf-bench -- run --exe $exe --runs 10 --idle 3 --budgets tool/budgets.toml --tolerance 100

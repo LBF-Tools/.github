@@ -1,0 +1,20 @@
+name: Tool proposal
+description: Propose a new LBF tool
+labels: [tool-proposal]
+body:
+  - type: input
+    id: replaces
+    attributes: { label: What does it replace or add?, placeholder: "e.g. Sound Recorder" }
+    validations: { required: true }
+  - type: textarea
+    id: demand
+    attributes: { label: Evidence of demand }
+  - type: textarea
+    id: incumbents
+    attributes: { label: Existing tools and their weaknesses (heavy, abandoned, ads, AI bloat…) }
+  - type: textarea
+    id: reuse
+    attributes: { label: Which lbf-sdk crates would it reuse? }
+  - type: dropdown
+    id: budget
+    attributes: { label: Budget class, options: [Micro utility, Resident tray, Document app, Heavy utility] }
