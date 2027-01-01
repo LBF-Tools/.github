@@ -34,11 +34,11 @@ Small, native, open-source tools that replace bloated Windows defaults or add wh
 | [LBF Meter](https://github.com/LBF-Tools/lbf-meter) | CPU, memory, network, disk and GPU at a glance | [Download](https://github.com/LBF-Tools/lbf-meter/releases/latest) |
 | [LBF Rec](https://github.com/LBF-Tools/lbf-rec) | Record the microphone or system audio; trim and save as WAV/M4A/MP3 | [Download](https://github.com/LBF-Tools/lbf-rec/releases/latest) |
 | [LBF Admin](https://github.com/LBF-Tools/lbf-admin) | Event logs, services and scheduled tasks in one fast window | [Download](https://github.com/LBF-Tools/lbf-admin/releases/latest) |
-| [LBF Mail](https://github.com/LBF-Tools/lbf-mail) | Light mail client: IMAP/SMTP with push, conversations, offline search, safe reader view | in preparation |
-| [LBF Files](https://github.com/LBF-Tools/lbf-files) | Fast file manager: tabs, two panes, instant search, preview, batch rename, bookmarks, the real context menu | in preparation |
+| [LBF Mail](https://github.com/LBF-Tools/lbf-mail) | Light mail client: IMAP/SMTP with push, conversations, offline search, safe reader view | [Download](https://github.com/LBF-Tools/lbf-mail/releases/latest) |
+| [LBF Files](https://github.com/LBF-Tools/lbf-files) | Fast file manager: tabs, two panes, instant search, preview, batch rename, bookmarks, the real context menu | [Download](https://github.com/LBF-Tools/lbf-files/releases/latest) |
 | [LBF Hub](https://github.com/LBF-Tools/lbf-hub) | Optional companion: see, launch and auto-start your LBF tools | [Download](https://github.com/LBF-Tools/lbf-hub/releases/latest) |
 
 Every download is a zip file that needs no installation. The programs are not signed yet, so Windows may warn at the first start; each
-release lists its checksums. "In preparation": the source is there, a download follows when the tool has been checked.
+release lists its checksums.
 
 Shared code lives in [lbf-sdk](https://github.com/LBF-Tools/lbf-sdk). Everything is MIT-licensed.
