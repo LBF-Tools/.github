@@ -3,7 +3,7 @@
 Small, native, open-source tools that replace bloated Windows defaults or add what Windows is missing.
 
 - ⚡ **Instant** — starts in tens of milliseconds, a few MB of memory, no preloading at boot.
-- 🪶 **Tiny** — single-file portable programs, about 1 MB each.
+- 🪶 **Tiny** — small portable programs, most about 1 MB, the largest under 4 MB.
 - 🔒 **Private** — no AI, no account, no ads, no telemetry.
 - 🌍 **International** — English and Persian (RTL) from day one, Jalali and other calendars, legacy encodings.
 - 🪟 **Windows 10 and 11**, x64 and ARM64.
