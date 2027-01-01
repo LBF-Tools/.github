@@ -16,8 +16,8 @@ Small, native, open-source tools that replace bloated Windows defaults or add wh
 | [LBF Controls](https://github.com/LBF-Tools/lbf-controls) | Volume, audio-device switching, per-app volume, monitor brightness from the tray, own volume display and shortcuts | in preparation |
 | [LBF Pad](https://github.com/LBF-Tools/lbf-pad) | Text editor: tabs, encodings, RTL, session restore, Markdown preview, printing, default-app setup — a Notepad replacement | [Download](https://github.com/LBF-Tools/lbf-pad/releases/latest) |
 | [LBF View](https://github.com/LBF-Tools/lbf-view) | Instant image viewer: prefetching, smooth zoom and pan, animated GIF/APNG/WebP, comic and webtoon modes | [Download](https://github.com/LBF-Tools/lbf-view/releases/latest) |
-| [LBF Shot](https://github.com/LBF-Tools/lbf-shot) | Screenshots: region/window capture, annotate, pin to screen, copy text (OCR) | in preparation |
-| [LBF Glance](https://github.com/LBF-Tools/lbf-glance) | Press Space in Explorer to preview images, code, PDF, Office files and folders | in preparation |
+| [LBF Shot](https://github.com/LBF-Tools/lbf-shot) | Screenshots: region/window capture, annotate, pin to screen, copy text (OCR) | [Download](https://github.com/LBF-Tools/lbf-shot/releases/latest) |
+| [LBF Glance](https://github.com/LBF-Tools/lbf-glance) | Press Space in Explorer to preview images, code, PDF, Office files and folders | [Download](https://github.com/LBF-Tools/lbf-glance/releases/latest) |
 | [LBF Clock](https://github.com/LBF-Tools/lbf-clock) | Tray clock and calendar with Solar Hijri, Gregorian and Hijri dates | [Download](https://github.com/LBF-Tools/lbf-clock/releases/latest) |
 | [LBF Space](https://github.com/LBF-Tools/lbf-space) | What fills your disk: fast scan, treemap, duplicate finder | [Download](https://github.com/LBF-Tools/lbf-space/releases/latest) |
 | [LBF Keys](https://github.com/LBF-Tools/lbf-keys) | Show keystrokes on screen for presentations and recordings | in preparation |
