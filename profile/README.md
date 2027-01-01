@@ -25,14 +25,14 @@ Small, native, open-source tools that replace bloated Windows defaults or add wh
 | [LBF Type](https://github.com/LBF-Tools/lbf-type) | Fix text typed in the wrong keyboard layout (English ↔ Persian) and expand snippets | in preparation |
 | [LBF Copy](https://github.com/LBF-Tools/lbf-copy) | Copy/move queue with verification, pause and crash-safe resume | [Download](https://github.com/LBF-Tools/lbf-copy/releases/latest) |
 | [LBF Apps](https://github.com/LBF-Tools/lbf-apps) | Startup manager and uninstaller | [Download](https://github.com/LBF-Tools/lbf-apps/releases/latest) |
-| [LBF Layout](https://github.com/LBF-Tools/lbf-layout) | Put windows back where they were when monitors change | in preparation |
+| [LBF Layout](https://github.com/LBF-Tools/lbf-layout) | Put windows back where they were when monitors change | [Download](https://github.com/LBF-Tools/lbf-layout/releases/latest) |
 | [LBF Calc](https://github.com/LBF-Tools/lbf-calc) | Calculator with exact decimals, units, dates and programmer mode | [Download](https://github.com/LBF-Tools/lbf-calc/releases/latest) |
 | [LBF Glyph](https://github.com/LBF-Tools/lbf-glyph) | Find and copy any Unicode character; browse and install fonts | [Download](https://github.com/LBF-Tools/lbf-glyph/releases/latest) |
 | [LBF Notes](https://github.com/LBF-Tools/lbf-notes) | Sticky notes saved as plain files you can sync | [Download](https://github.com/LBF-Tools/lbf-notes/releases/latest) |
 | [LBF Rename](https://github.com/LBF-Tools/lbf-rename) | Rename many files with previewed, undoable rules | [Download](https://github.com/LBF-Tools/lbf-rename/releases/latest) |
 | [LBF Pack](https://github.com/LBF-Tools/lbf-pack) | Open and create ZIP, 7z, TAR and more | [Download](https://github.com/LBF-Tools/lbf-pack/releases/latest) |
 | [LBF Meter](https://github.com/LBF-Tools/lbf-meter) | CPU, memory, network, disk and GPU at a glance | [Download](https://github.com/LBF-Tools/lbf-meter/releases/latest) |
-| [LBF Rec](https://github.com/LBF-Tools/lbf-rec) | Record the microphone or system audio; trim and save as WAV/M4A/MP3 | in preparation |
+| [LBF Rec](https://github.com/LBF-Tools/lbf-rec) | Record the microphone or system audio; trim and save as WAV/M4A/MP3 | [Download](https://github.com/LBF-Tools/lbf-rec/releases/latest) |
 | [LBF Admin](https://github.com/LBF-Tools/lbf-admin) | Event logs, services and scheduled tasks in one fast window | [Download](https://github.com/LBF-Tools/lbf-admin/releases/latest) |
 | [LBF Mail](https://github.com/LBF-Tools/lbf-mail) | Light mail client: IMAP/SMTP with push, conversations, offline search, safe reader view | in preparation |
 | [LBF Files](https://github.com/LBF-Tools/lbf-files) | Fast file manager: tabs, two panes, instant search, preview, batch rename, bookmarks, the real context menu | in preparation |
