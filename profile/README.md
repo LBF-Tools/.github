@@ -39,6 +39,8 @@ Small, native, open-source tools that replace bloated Windows defaults or add wh
 | [LBF Hub](https://github.com/LBF-Tools/lbf-hub) | Optional companion: see, launch and auto-start your LBF tools | [Download](https://github.com/LBF-Tools/lbf-hub/releases/latest) |
 
 Every download is a zip file that needs no installation. The programs are not signed yet, so Windows may warn at the first start; each
-release lists its checksums.
+release lists its checksums. How to remove a tool again is in its README.
 
 Shared code lives in [lbf-sdk](https://github.com/LBF-Tools/lbf-sdk). Everything is MIT-licensed.
+
+**Code signing policy:** [how our programs get signed, and by whom](https://github.com/LBF-Tools/.github/blob/main/CODE_SIGNING.md) · [Privacy](https://github.com/LBF-Tools/.github/blob/main/PRIVACY.md)

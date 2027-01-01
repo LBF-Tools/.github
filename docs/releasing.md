@@ -2,6 +2,9 @@
 
 1. In the tool's repo, set the version in `Cargo.toml`, run `cargo build` (updates `Cargo.lock`) and date the entry in
    `CHANGELOG.md`. For a preview, use a suffix: `0.1.0-preview.1`.
+   If the tool needs a newer lbf-sdk, push that first and name its commit:
+   `git -C ../lbf-sdk rev-parse HEAD | Set-Content -Encoding ascii lbf-sdk.rev`. CI and releases are built with exactly this
+   commit, which has to be on the main branch of lbf-sdk.
 2. **Rehearse:** *Actions → release → Run workflow*. It runs everything except the release itself; the packages are
    attached to the run.
 3. Push a tag with the same version: `git tag v0.1.0 && git push origin v0.1.0`. A tag that does not match
@@ -24,4 +27,5 @@ Versions with a suffix become pre-releases and are not sent to winget.
   is missing.
 - **winget:** the first version of each tool is submitted by hand (`wingetcreate new <zip URLs>`). Later ones are sent by
   the workflow when the organisation has a `WINGET_TOKEN` secret.
+- **Release notes** written by hand keep the link to the [code signing policy](../CODE_SIGNING.md).
 - **Signing:** not yet. SignPath Foundation needs a published release first; the workflow marks where the step goes.

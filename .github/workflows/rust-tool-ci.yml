@@ -9,9 +9,9 @@ on:
   workflow_call:
     inputs:
       sdk-ref:
-        description: lbf-sdk ref checked out next to the tool (needed until lbf-sdk is on crates.io)
+        description: another lbf-sdk ref to build with, for trying something out. Normally the commit in lbf-sdk.rev is taken
         type: string
-        default: main
+        default: ""
       bench:
         description: Run the performance-budget check
         type: boolean
@@ -21,13 +21,51 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
+  # The exact lbf-sdk commit, one for all jobs. A tool names it in lbf-sdk.rev, so that a tag says precisely which source
+  # a release was built from. A release takes nothing else.
+  source:
+    runs-on: ubuntu-latest
+    outputs:
+      sdk: ${{ steps.sdk.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find the lbf-sdk commit
+        id: sdk
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WANTED: ${{ inputs.sdk-ref }}
+          REF_TYPE: ${{ github.ref_type }}
+        run: |
+          set -euo pipefail
+          fail() { echo "::error::$1"; exit 1; }
+          if [ -n "$WANTED" ] && [ "$REF_TYPE" != tag ]; then
+            ref=$WANTED
+          elif [ -f lbf-sdk.rev ]; then
+            ref=$(tr -d '[:space:]' < lbf-sdk.rev)
+            [[ $ref =~ ^[0-9a-f]{40}$ ]] || fail "lbf-sdk.rev must hold one full commit hash"
+          elif [ "$REF_TYPE" = tag ]; then
+            fail "a release needs lbf-sdk.rev, the lbf-sdk commit to build with"
+          else
+            ref=main
+          fi
+          sha=$(gh api "repos/LBF-Tools/lbf-sdk/commits/$ref" --jq .sha) || fail "lbf-sdk has no commit $ref"
+          # Commits of forks can be fetched through the repository too: only what is on main may be built by default.
+          if [ -z "$WANTED" ] || [ "$REF_TYPE" = tag ]; then
+            where=$(gh api "repos/LBF-Tools/lbf-sdk/compare/$sha...main" --jq .status) || fail "cannot compare $sha with main"
+            case $where in ahead|identical) ;; *) fail "lbf-sdk $sha is not on its main branch" ;; esac
+          fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "Built with [lbf-sdk $sha](https://github.com/LBF-Tools/lbf-sdk/commit/$sha)" >> "$GITHUB_STEP_SUMMARY"
+
   check:
+    needs: source
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
         with: { path: tool }
       - uses: actions/checkout@v4
-        with: { repository: LBF-Tools/lbf-sdk, ref: "${{ inputs.sdk-ref }}", path: lbf-sdk }
+        with: { repository: LBF-Tools/lbf-sdk, ref: "${{ needs.source.outputs.sdk }}", path: lbf-sdk }
       - name: Install toolchain from rust-toolchain.toml
         working-directory: tool
         run: rustup toolchain install
@@ -48,7 +86,7 @@ jobs:
         run: cargo deny check licenses advisories bans
 
   build:
-    needs: check
+    needs: [source, check]
     runs-on: windows-latest
     strategy:
       matrix:
@@ -57,7 +95,7 @@ jobs:
       - uses: actions/checkout@v4
         with: { path: tool }
       - uses: actions/checkout@v4
-        with: { repository: LBF-Tools/lbf-sdk, ref: "${{ inputs.sdk-ref }}", path: lbf-sdk }
+        with: { repository: LBF-Tools/lbf-sdk, ref: "${{ needs.source.outputs.sdk }}", path: lbf-sdk }
       - name: Install toolchain
         working-directory: tool
         run: rustup toolchain install && rustup target add ${{ matrix.target }}
@@ -77,7 +115,7 @@ jobs:
           if-no-files-found: error
 
   bench:
-    needs: build
+    needs: [source, build]
     if: inputs.bench
     runs-on: windows-latest
     # Hosted runners are noisy; timing gates use a generous tolerance. Memory and size are stable.
@@ -86,7 +124,7 @@ jobs:
       - uses: actions/checkout@v4
         with: { path: tool }
       - uses: actions/checkout@v4
-        with: { repository: LBF-Tools/lbf-sdk, ref: "${{ inputs.sdk-ref }}", path: lbf-sdk }
+        with: { repository: LBF-Tools/lbf-sdk, ref: "${{ needs.source.outputs.sdk }}", path: lbf-sdk }
       - uses: actions/download-artifact@v4
         with: { name: dist-x86_64-pc-windows-msvc, path: dist }
       - name: Budget check

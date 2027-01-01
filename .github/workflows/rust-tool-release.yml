@@ -16,7 +16,7 @@ on:
     inputs:
       sdk-ref:
         type: string
-        default: main
+        default: ""
     secrets:
       WINGET_TOKEN:
         required: false
@@ -75,7 +75,7 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           $files = (Get-ChildItem dist -File).FullName
-          $options = @('--title', $env:TAG, '--generate-notes', '--verify-tag')
+          $options = @('--title', $env:TAG, '--generate-notes', '--notes', '[Code signing policy](https://github.com/LBF-Tools/.github/blob/main/CODE_SIGNING.md)', '--verify-tag')
           if ($env:TAG -match '-') { $options += '--prerelease' }
           gh release create $env:TAG @files @options
           if ($LASTEXITCODE) { throw "gh release create failed" }

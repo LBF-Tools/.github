@@ -17,6 +17,7 @@ Thanks for helping! LBF Tools are small, fast, native Windows programs written i
 git clone https://github.com/LBF-Tools/lbf-sdk
 git clone https://github.com/LBF-Tools/lbf-hash
 cd lbf-hash
+git -C ../lbf-sdk checkout (Get-Content lbf-sdk.rev)   # the version this tool is built with
 cargo build --release
 ```
 
