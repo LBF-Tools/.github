@@ -13,14 +13,14 @@ Small, native, open-source tools that replace bloated Windows defaults or add wh
 | [LBF Hash](https://github.com/LBF-Tools/lbf-hash) | Checksums: Explorer "Hashes" tab, verifier, checksum files, CLI | [Download](https://github.com/LBF-Tools/lbf-hash/releases/latest) |
 | [LBF Menu](https://github.com/LBF-Tools/lbf-menu) | Context-menu manager: find, disable and restore entries — per user, no admin | [Download](https://github.com/LBF-Tools/lbf-menu/releases/latest) |
 | [LBF Clip](https://github.com/LBF-Tools/lbf-clip) | Private clipboard history: text, files, images; search, snippets, paste-as transforms, text from pictures (OCR), preview | in preparation |
-| [LBF Controls](https://github.com/LBF-Tools/lbf-controls) | Volume, audio-device switching, per-app volume, monitor brightness from the tray, own volume display and shortcuts | in preparation |
+| [LBF Controls](https://github.com/LBF-Tools/lbf-controls) | Volume, audio-device switching, per-app volume, monitor brightness from the tray, own volume display and shortcuts | [Download](https://github.com/LBF-Tools/lbf-controls/releases/latest) |
 | [LBF Pad](https://github.com/LBF-Tools/lbf-pad) | Text editor: tabs, encodings, RTL, session restore, Markdown preview, printing, default-app setup — a Notepad replacement | [Download](https://github.com/LBF-Tools/lbf-pad/releases/latest) |
 | [LBF View](https://github.com/LBF-Tools/lbf-view) | Instant image viewer: prefetching, smooth zoom and pan, animated GIF/APNG/WebP, comic and webtoon modes | [Download](https://github.com/LBF-Tools/lbf-view/releases/latest) |
 | [LBF Shot](https://github.com/LBF-Tools/lbf-shot) | Screenshots: region/window capture, annotate, pin to screen, copy text (OCR) | [Download](https://github.com/LBF-Tools/lbf-shot/releases/latest) |
 | [LBF Glance](https://github.com/LBF-Tools/lbf-glance) | Press Space in Explorer to preview images, code, PDF, Office files and folders | [Download](https://github.com/LBF-Tools/lbf-glance/releases/latest) |
 | [LBF Clock](https://github.com/LBF-Tools/lbf-clock) | Tray clock and calendar with Solar Hijri, Gregorian and Hijri dates | [Download](https://github.com/LBF-Tools/lbf-clock/releases/latest) |
 | [LBF Space](https://github.com/LBF-Tools/lbf-space) | What fills your disk: fast scan, treemap, duplicate finder | [Download](https://github.com/LBF-Tools/lbf-space/releases/latest) |
-| [LBF Keys](https://github.com/LBF-Tools/lbf-keys) | Show keystrokes on screen for presentations and recordings | in preparation |
+| [LBF Keys](https://github.com/LBF-Tools/lbf-keys) | Show keystrokes on screen for presentations and recordings | [Download](https://github.com/LBF-Tools/lbf-keys/releases/latest) |
 | [LBF Find](https://github.com/LBF-Tools/lbf-find) | Instant search for every file and folder on your drives | [Download](https://github.com/LBF-Tools/lbf-find/releases/latest) |
 | [LBF Type](https://github.com/LBF-Tools/lbf-type) | Fix text typed in the wrong keyboard layout (English ↔ Persian) and expand snippets | in preparation |
 | [LBF Copy](https://github.com/LBF-Tools/lbf-copy) | Copy/move queue with verification, pause and crash-safe resume | [Download](https://github.com/LBF-Tools/lbf-copy/releases/latest) |
